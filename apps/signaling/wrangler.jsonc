@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "opendesk-signaling",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-03-30",
+  "workers_dev": true,
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "SESSIONS",
+        "class_name": "SessionCoordinator",
+      },
+    ],
+  },
+  // This is a Durable Object class migration, not a D1 migration.
+  // Wrangler requires DO classes to be declared in migrations when introduced.
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["SessionCoordinator"],
+    },
+  ],
+}

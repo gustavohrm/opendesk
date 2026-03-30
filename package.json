@@ -1,0 +1,29 @@
+{
+  "name": "opendesk",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev:viewer": "pnpm --filter @opendesk/viewer dev",
+    "dev:signaling": "pnpm --filter @opendesk/signaling dev",
+    "dev:host": "pnpm --filter @opendesk/host dev",
+    "build": "pnpm --filter @opendesk/viewer build && pnpm --filter @opendesk/signaling build",
+    "build:host": "pnpm --filter @opendesk/host build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "lint:check": "prettier --check .",
+    "lint:fix": "prettier --write .",
+    "test": "vitest run --config vitest.config.ts",
+    "test:watch": "vitest --config vitest.config.ts"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1",
+    "prettier-plugin-tailwindcss": "^0.7.2",
+    "typescript": "^6.0.2",
+    "vitest": "^4.1.1"
+  },
+  "packageManager": "pnpm@10.33.0"
+}

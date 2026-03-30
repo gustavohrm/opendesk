@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+apps/host/dist
+apps/host/src-tauri/target
+apps/signaling/.wrangler
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# TypeScript
+*.tsbuildinfo
+
+# AI agents
+.claude
+.codex
+.cursor
+.gemini
+superpowers
