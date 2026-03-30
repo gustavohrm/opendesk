@@ -53,7 +53,7 @@ This removes prefix-only checks and guarantees typed output is runtime-valid.
 
 A new shared identifier module will define reusable boundary rules:
 
-- host, viewer, actor, and session IDs: `^[A-Za-z0-9._-]{1,128}$`
+- host, viewer, actor, and session IDs: `^[A-Za-z0-9._-]{1,128}$`, with dot-segments `.` and `..` rejected
 - session code: `^[0-9]{6}$` for MVP
 
 Exported helpers:
@@ -64,7 +64,9 @@ Exported helpers:
 - `isValidActorId`
 - `isValidSessionCode`
 
-These rules are applied by message validators and reused by path helpers when constructing parameterized routes.
+These rules are applied by message validators.
+
+Path helpers use path-segment safety guards (non-empty, no dot-segment) and then encode dynamic segments. This keeps URL construction safe while preserving explicit encoding behavior for reserved characters.
 
 #### 4) Path Builders Encode Dynamic Segments
 
@@ -142,7 +144,7 @@ Unknown extra fields may remain allowed in MVP, but missing or invalid required 
 
 - Preserve existing route outputs for normal IDs.
 - Encode reserved characters in dynamic segments.
-- Throw on empty dynamic IDs.
+- Throw on empty or dot-segment dynamic IDs.
 
 ### Non-Goals
 
